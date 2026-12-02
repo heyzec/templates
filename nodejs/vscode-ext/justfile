@@ -7,7 +7,7 @@ install:
 
 reinstall:
     just install
-    command -v open >/dev/null 2>&1 && 'vscode://{{extension-id}}/reload' || xdg-open 'vscode://{{extension-id}}/reload'
+    if command -v open >/dev/null 2>&1; then open 'vscode://{{extension-id}}/reload'; else xdg-open 'vscode://{{extension-id}}/reload'; fi
 
 dev:
     npm run watch

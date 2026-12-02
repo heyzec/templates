@@ -1,8 +1,8 @@
 {
-  description = "Template for LaTeX with Tectonic";
+  description = "LaTeX project built with Tectonic";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
   };
 
   outputs = {nixpkgs, ...}: let
@@ -13,7 +13,7 @@
         pkgs = nixpkgs.legacyPackages.${system};
       in
         pkgs.mkShellNoCC {
-          buildInputs = with pkgs; [
+          packages = with pkgs; [
             tectonic
             just
           ];

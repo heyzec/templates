@@ -11,7 +11,7 @@ terraform {
 provider "digitalocean" { }
 
 data "digitalocean_ssh_key" "terraform" {
-  name = "Dell XPS 13"
+  name = "my-ssh-key"
 }
 
 ##### Droplet #####

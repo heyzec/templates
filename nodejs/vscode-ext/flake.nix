@@ -1,8 +1,8 @@
 {
-  description = "Template for VS Code extension";
+  description = "VS Code extension";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/25.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
   };
 
   outputs = {nixpkgs, ...}: let

@@ -1,8 +1,8 @@
 {
-  description = "Template for Go";
+  description = "Go dev shell";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/25.11";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
   };
 
   outputs = {nixpkgs, ...}: let

@@ -2,10 +2,10 @@
 # nixos-rebuild build-vm --flake .#vm
 # nixos-rebuild build-vm-with-bootloader --flake .#vm
 {
-  description = "Template for a NixOS VM";
+  description = "NixOS VM built with nixos-rebuild build-vm";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
   };
 
   outputs = {
@@ -30,7 +30,15 @@
                 extraGroups = ["wheel"];
               };
             };
-            system.stateVersion = "23.05";
+            system.stateVersion = "26.11";
+
+            # Placeholders so the full system evaluates (`nix flake check`).
+            # build-vm and build-vm-with-bootloader use their own disk instead.
+            fileSystems."/" = {
+              device = "/dev/disk/by-label/nixos";
+              fsType = "ext4";
+            };
+            boot.loader.grub.device = "nodev";
           }
         ];
       };

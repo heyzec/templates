@@ -1,8 +1,8 @@
 {
-  description = "Template for a direnv shell, with NodeJS";
+  description = "Node.js dev shell with yarn";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/25.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
   };
 
   outputs = {nixpkgs, ...}: let
@@ -13,7 +13,7 @@
         pkgs = nixpkgs.legacyPackages.${system};
       in
         pkgs.mkShellNoCC {
-          buildInputs = with pkgs; [
+          packages = with pkgs; [
             nodejs
             yarn
             # If nodejs is hard-coded to a specific version, node version in yarn also needs to be overridden

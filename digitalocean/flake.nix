@@ -1,5 +1,5 @@
 {
-  description = "DigitalOcean Droplet running NixOS";
+  description = "NixOS on a DigitalOcean Droplet, deployed with Terraform";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -22,7 +22,7 @@
       (pkgs.nixos config).digitalOceanImage;
 
     devShells.${system}.default = pkgs.mkShellNoCC {
-      buildInputs = with pkgs; [
+      packages = with pkgs; [
         terraform
         doctl
         just

@@ -1,9 +1,9 @@
 {
   # Adapted from https://github.com/nix-community/bun2nix/tree/master/templates/nextjs
-  description = "Template for a direnv shell, with NodeJS";
+  description = "Next.js app with Bun, packaged with bun2nix";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     bun2nix.url = "github:nix-community/bun2nix?ref=2.1.0";
     bun2nix.inputs.nixpkgs.follows = "nixpkgs";
   };
@@ -33,7 +33,7 @@
         pkgs = nixpkgs.legacyPackages.${system};
       in
         pkgs.mkShellNoCC {
-          buildInputs = with pkgs; [
+          packages = with pkgs; [
             bun
             typescript-language-server
             eslint

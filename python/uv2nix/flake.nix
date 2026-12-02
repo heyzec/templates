@@ -1,7 +1,8 @@
+# See uv2nix docs: https://pyproject-nix.github.io/uv2nix/
 {
-  description = "Use uv2nix in a Nix dev-shell declaratively";
+  description = "Python dev shell using uv2nix declaratively";
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     pyproject-nix = {
       url = "github:pyproject-nix/pyproject.nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -46,12 +47,24 @@
       default = let
         pkgs = nixpkgs.legacyPackages.${system};
         venv = mkVenv pkgs;
-      in (pkgs.mkShell {
-        buildInputs = with pkgs; [
+      in (pkgs.mkShellNoCC {
+        packages = with pkgs; [
           uv
           venv
           basedpyright
         ];
+
+        # https://pyproject-nix.github.io/uv2nix/usage/getting-started.html
+        env = {
+          UV_NO_SYNC = "1"; # uv to not install .venv (same as --no-sync)
+          UV_PYTHON = pkgs.python3.interpreter; # uv to use Nix's interpreter (must match mkVenv)
+          UV_PYTHON_DOWNLOADS = "never"; # uv to not manage Python interpreters
+        };
+
+        shellHook = ''
+          # Eliminate side effects from Nixpkgs Python builders
+          unset PYTHONPATH
+        '';
       });
     });
     # Uncomment and define below when needed
@@ -61,9 +74,9 @@
     #     venv = mkVenv pkgs;
     #   in
     #     pkgs.writeShellApplication {
-    #       name = "softly";
+    #       name = "app";
     #       text = ''
-    #         exec ${venv}/bin/python softly.py "$@"
+    #         exec ${venv}/bin/python main.py "$@"
     #       '';
     #     };
     # });

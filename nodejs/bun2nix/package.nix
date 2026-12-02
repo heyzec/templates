@@ -1,7 +1,5 @@
 {
   bun2nix,
-  stdenv,
-  lib,
   ...
 }:
 bun2nix.writeBunApplication {

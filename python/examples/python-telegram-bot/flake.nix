@@ -1,26 +1,30 @@
 {
-  description = "Template for a telegram bot using python-telegram-bot library";
+  description = "Telegram bot using python-telegram-bot";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
   };
 
   outputs = {nixpkgs, ...}: let
-    system = "x86_64-linux";
-    pkgs = nixpkgs.legacyPackages.${system};
-
-    # Define Python version here
-    python-interpreter = pkgs.python311;
-    python-packages = ps:
-      with ps; [
-        python-dotenv
-        python-telegram-bot
-      ];
+    systems = ["x86_64-linux" "aarch64-darwin"];
   in {
-    devShells.${system}.default = pkgs.mkShellNoCC {
-      buildInputs = [
-        (python-interpreter.withPackages python-packages)
-      ];
-    };
+    devShells = nixpkgs.lib.genAttrs systems (system: {
+      default = let
+        pkgs = nixpkgs.legacyPackages.${system};
+
+        # Define Python version here
+        python-interpreter = pkgs.python3;
+        python-packages = ps:
+          with ps; [
+            python-dotenv
+            python-telegram-bot
+          ];
+      in
+        pkgs.mkShellNoCC {
+          packages = [
+            (python-interpreter.withPackages python-packages)
+          ];
+        };
+    });
   };
 }

@@ -1,5 +1,5 @@
 {
-  description = "Use poetry in a Nix dev-shell imperatively";
+  description = "Python dev shell using Poetry imperatively";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -22,7 +22,7 @@
           zlib # needed by numpy
         ];
       in (pkgs.mkShell {
-        buildInputs = with pkgs; [
+        packages = with pkgs; [
           poetry
         ];
 
@@ -31,10 +31,10 @@
           bash
           */
           ''
-            # == 1. Inject the libraries (uncomment only if necssary) ==
+            # == 1. Inject the libraries (uncomment only if necessary) ==
             # This approach requires shell nixpkgs version to not differ too much from OS nixpkgs version, otherwise there will be errors like:
             # /nix/store/.../lib/libstdc++.so.6: version CXXABI_1.3.15' not found (required by /nix/store/.../lib/libicui18n.so.76)
-            # Such errors will occur when running certain commands, and is difficult to realise rthe reason, e.g. running node within neovim, causing Copilot LSP to fail
+            # Such errors will occur when running certain commands, and is difficult to realise the reason, e.g. running node within neovim, causing Copilot LSP to fail
             # export LD_LIBRARY_PATH=${pkgs.stdenv.cc.cc.lib}/lib/
             # export LD_LIBRARY_PATH="${pkgs.lib.makeLibraryPath libs}:$LD_LIBRARY_PATH"
 

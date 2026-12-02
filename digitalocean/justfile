@@ -11,8 +11,8 @@ build-image:
 
 upload-image:
     @echo "Unimplemented. Do this something like:"
-    @echo "curl -F'file=@result/nixos-image-digital-ocean-25.05pre-git-x86_64-linux.qcow2.gz' https://0x0.st"
-    @echo "doctl compute image create nixos --image-url https://0x0.st/8EfQ.qcow2.gz --region sgp1"
+    @echo "curl -F'file=@result/*.qcow2.gz' https://0x0.st"
+    @echo "doctl compute image create nixos --image-url https://0x0.st/<id>.qcow2.gz --region sgp1"
 
 create-droplet:
     @echo "Ensure DIGITALOCEAN_TOKEN is set in your environment."
@@ -21,5 +21,5 @@ create-droplet:
 
 deploy:
     nixos-rebuild switch \
-        --target-host root@cloud.heyzec.dedyn.io \
+        --target-host root@example.com \
         --flake .#nixie-droplet

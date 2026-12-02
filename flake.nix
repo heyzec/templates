@@ -6,25 +6,46 @@
     nodejs = import ./nodejs;
   in {
     templates = {
-      basic = {path = ./basic;};
+      basic = {
+        path = ./basic;
+        description = "Basic direnv dev shell";
+      };
 
       # Python
-      inherit (python) python python-poetry python-poetry2nix python-uv2nix;
+      inherit (python) python python-poetry python-uv2nix;
       inherit (python) python-telegram-bot;
       # JavaScript / Node.js
       inherit (nodejs) nodejs browser-ext vscode-ext bun2nix;
       # Go
-      go = {path = ./go;};
+      go = {
+        path = ./go;
+        description = "Go dev shell";
+      };
       # Rust
-      rust = {path = ./rust;};
+      rust = {
+        path = ./rust;
+        description = "Rust dev shell with cargo";
+      };
 
-      postgres = {path = ./postgres;};
-      tectonic = {path = ./tectonic;};
+      postgres = {
+        path = ./postgres;
+        description = "Dev shell with a local PostgreSQL server";
+      };
+      tectonic = {
+        path = ./tectonic;
+        description = "LaTeX project built with Tectonic";
+      };
 
-      vm = {path = ./vm;};
-      digitalocean = {path = ./digitalocean;};
+      vm = {
+        path = ./vm;
+        description = "NixOS VM built with nixos-rebuild build-vm";
+      };
+      digitalocean = {
+        path = ./digitalocean;
+        description = "NixOS on a DigitalOcean Droplet, deployed with Terraform";
+      };
+
+      default = self.templates.basic;
     };
-
-    defaultTemplate = self.templates.basic;
   };
 }

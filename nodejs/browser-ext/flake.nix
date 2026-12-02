@@ -1,8 +1,8 @@
 {
-  description = "Template for Firefox/Chrome browser extension";
+  description = "Firefox/Chrome browser extension";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/25.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
   };
 
   outputs = {nixpkgs, ...}: let
@@ -12,19 +12,15 @@
       default = let
         pkgs = nixpkgs.legacyPackages.${system};
       in
-        pkgs.mkShell {
-          buildInputs = with pkgs;
-            lib.lists.remove null [
+        pkgs.mkShellNoCC {
+          packages = with pkgs;
+            [
               nodejs
               typescript-language-server
               firefox-devedition
-              # chromium for darwin not on nixpkgs, install with homebrew instead
-              (
-                if pkgs.stdenv.isLinux
-                then chromium
-                else null
-              )
-            ];
+            ]
+            # chromium for darwin not on nixpkgs, install with homebrew instead
+            ++ lib.optional stdenv.isLinux chromium;
         };
     });
   };

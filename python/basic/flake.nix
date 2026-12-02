@@ -1,8 +1,8 @@
 {
-  description = "Python dev shell, without package managers";
+  description = "Python dev shell with packages from nixpkgs, no package manager";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
   };
 
   outputs = {nixpkgs, ...}: let
@@ -13,7 +13,7 @@
         pkgs = nixpkgs.legacyPackages.${system};
 
         # Define Python version here
-        python-interpreter = pkgs.python312;
+        python-interpreter = pkgs.python3;
         python-packages = ps:
           with ps; [
             pandas
@@ -24,6 +24,8 @@
             in
               ps.buildPythonPackage {
                 inherit pname version;
+                pyproject = true;
+                build-system = [ps.setuptools];
                 src = pkgs.fetchPypi {
                   inherit pname version;
                   sha256 = "sha256-b8AQioIUtl10lkEFvWlkWop1KSN/Deaq3PqDzDNzs1k=";
@@ -33,7 +35,7 @@
           ];
       in
         pkgs.mkShellNoCC {
-          buildInputs = [
+          packages = [
             (python-interpreter.withPackages python-packages)
           ];
         };
