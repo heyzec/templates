@@ -1,0 +1,14 @@
+[project]
+name = "backend"
+version = "0.0.0"
+description = "FastAPI backend"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "psycopg[binary]",
+]
+
+[tool.uv]
+# This is an application, not an installable package
+package = false

@@ -31,6 +31,10 @@
         path = ./postgres;
         description = "Dev shell with a local PostgreSQL server";
       };
+      fullstack = {
+        path = ./fullstack;
+        description = "React + TypeScript; FastAPI + Python; PostgreSQL";
+      };
       tectonic = {
         path = ./tectonic;
         description = "LaTeX project built with Tectonic";

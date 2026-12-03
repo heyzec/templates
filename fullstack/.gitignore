@@ -1,0 +1,6 @@
+# Flakes
+.direnv/
+result
+
+# Local secrets
+.env
