@@ -1,14 +1,18 @@
+set dotenv-load
+
+backend_port := env("BACKEND_PORT", "8000")
+
 # List available recipes
 default:
     @just --list
 
 # Run the FastAPI backend
 backend:
-    cd backend && uvicorn main:app --reload --port 8000
+    cd backend && uvicorn main:app --reload --port {{backend_port}}
 
 # Run the Vite dev server
-frontend:
-    cd frontend && npm run dev
+frontend *ARGS:
+    cd frontend && npm run dev -- {{ARGS}}
 
 # Run backend and frontend together (Ctrl-C to stop both)
 dev:
