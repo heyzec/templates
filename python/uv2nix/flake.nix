@@ -63,7 +63,8 @@
     #     pkgs.writeShellApplication {
     #       name = "softly";
     #       text = ''
-    #         exec ${venv}/bin/python softly.py "$@"
+    #         # use ${...} so that flake can run from any directory
+    #         exec ${venv}/bin/python ${./softly.py} "$@"
     #       '';
     #     };
     # });
