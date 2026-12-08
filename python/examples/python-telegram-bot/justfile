@@ -1,0 +1,2 @@
+run:
+    python -m example_bot.main

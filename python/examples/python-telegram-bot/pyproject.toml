@@ -1,0 +1,25 @@
+[project]
+name = "example-bot"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "jurigged>=0.6.1",
+    "python-dotenv>=1.2.4",
+    "python-telegram-bot>=22.8",
+]
+
+[tool.pyright]
+# == Python common rules ==
+reportUnusedCallResult = false
+reportExplicitAny = false
+reportAny = true
+
+# == For this repo ==
+# PTB objects (e.g. Update) have nullable attributes, checks would be unwieldy
+reportOptionalMemberAccess = false
+
+
+[tool.ruff.lint]
+extend-select = ["I"] # sort imports

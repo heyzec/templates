@@ -17,7 +17,7 @@
     description = "Telegram bot using python-telegram-bot";
     welcomeText = ''
       Run `python main.py` to see the bot in action!
-      Remember to fill up populate .env first!
+      Remember to populate .env first!
     '';
   };
 }
